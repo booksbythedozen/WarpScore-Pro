@@ -11,6 +11,7 @@
 *WarpScore-Pro* is a basic, flexible implementation of *WarpScore* that forms the basis of a repository created to facilitate sharing and feedback-informed future iterations of the system. *WarpScore-Pro* employs [R Markdown](https://rmarkdown.rstudio.com/) to create individual HTML-based patient reports.
 
 ## Using *WarpScore-Pro*
+### A) Initial setup (must be done **only once per machine**)
 1. Install [*R*](https://www.r-project.org/) and [*RStudio*](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads).
 
 2. Download the [*WarpScore-Pro* repository](https://github.com/booksbythedozen/WarpScore-Pro/tree/main).
@@ -20,7 +21,7 @@
 ./WarpScore-Pro.Rproj
 ```
 
-4. Run the setup script (must be done **only once per machine**)
+4. Run the setup script
 ```
 ./Setup/WarpScorePro_Setup.R
 ```
@@ -38,25 +39,26 @@ to generate normative data grids.
 ./NormGrids
 ```
 
-8. Open the file called
+### B) Generating a patient/client report
+1. Open the file called
 ```
 ./PatientData/Template/Template.csv
 ```
 and input your patient/client data into the appropriate cells
 
-9. Save the *.csv file containing patient/client data to
+2. Save the *.csv file containing patient/client data to
 ```
 ./PatientData
 ```
 
-9. Open the file called
+3. Open the file called
 ```
  ./Scripts/WarpScore-Pro_Report.Rmd
 ```
 
-10. Click *Knit* or press Ctrl+Shift+K to generate the HTML report.
+4. Click *Knit* or press Ctrl+Shift+K to generate the HTML report.
 
-11. View the report located in
+5. View the report located in
 ```
 ./Reports
 ```
