@@ -15,27 +15,51 @@
 
 2. Download the [*WarpScore-Pro* repository](https://github.com/booksbythedozen/WarpScore-Pro/tree/main).
 
-3. Run the setup script
+3. Launch *WarpScore-Pro* in *RStudio* by double-clicking
+```
+./WarpScore-Pro.Rproj
+```
+
+4. Run the setup script (must be done **only once per machine**)
 ```
 ./Setup/WarpScorePro_Setup.R
 ```
- 
-4. Restart *RStudio*
 
-5. Open the file called
+5. Restart *RStudio*
 
+6. Use the templates and scripts located in
 ```
-./PatientData/DataInput.csv
+./NormBroadcaster
+```
+to generate normative data grids.
+
+7. Save the normative data grids to 
+```
+./NormGrids
+```
+
+8. Open the file called
+```
+./PatientData/Template/Template.csv
 ```
 and input your patient/client data into the appropriate cells
-  
-6. Open the file called
 
+9. Save the *.csv file containing patient/client data to
 ```
- ./Scripts/WarpScore-Pro.Rmd
-```  
+./PatientData
+```
 
-7. Click *Knit* or press Ctrl+Shift+K to generate the HTML report.
+9. Open the file called
+```
+ ./Scripts/WarpScore-Pro_Report.Rmd
+```
+
+10. Click *Knit* or press Ctrl+Shift+K to generate the HTML report.
+
+11. View the report located in
+```
+./Reports
+```
 
 ## Limitations
 The user assumes all risk for using any code that is provided, which is offered entirely without warranty of any kind. Ethically, legally, and philosophically, there is no software that can replace human clinical judgment.
