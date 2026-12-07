@@ -93,7 +93,7 @@ See the **Appendix** for further details related to *WarpScore* and the attendan
 
 Note that the table of contents on the left of the report can be used to navigate through the report sections.
 
-# Validity Checks
+# Data Quality Checks
 
 ## Verify Patient Descriptives
 
