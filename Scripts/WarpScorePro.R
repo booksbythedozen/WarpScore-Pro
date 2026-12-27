@@ -94,32 +94,39 @@ if ( any(duplicated(dsNorms$Score)) ) {
 
 # ------------------------------------------------------------------------------
 ## @knitr WarpScore_Score
-### Identify individual test scores to compute/compile Bayesian tests of discrepancy (BTD)
-BTDfun("TrailsA", "greater") # higher score is worse
-BTDfun("TrailsB", "greater") # higher score is worse
 
-BTDfun("AnimalFluency", "less") # lower score is worse
-BTDfun("PhonemicFluency", "less") # lower score is worse
-
-BTDfun("VisName_Correct", "less") # lower score is worse
-BTDfun("AudName_Correct", "less") # lower score is worse
-
-BTDfun("CCC_9s", "less") # lower score is worse
-BTDfun("CCC_18s", "less") # lower score is worse
-BTDfun("CCC_36s", "less") # lower score is worse
-
-BTDfun("SDMT_writ", "less") # lower score is worse
-BTDfun("SDMT_oral", "less") # lower score is worse
-
-BTDfun("PCL_5", "greater") # higher score is worse
-BTDfun("SHAI_14", "greater") # higher score is worse
-BTDfun("PSS_4", "greater") # higher score is worse
-BTDfun("FSS", "greater") # higher score is worse
-BTDfun("EROS", "less") # lower score is worse
-BTDfun("ECog_Self", "greater") # higher score is worse
-BTDfun("ECog_Inform", "greater") # higher score is worse
+rows <- mapply(BTDfun, ScoringInstructions$TestScore, ScoringInstructions$type,
+               SIMPLIFY = FALSE)
+BTDdf <- do.call(rbind, rows)
 
 
+
+# Deprecated (I think) since updated BTDfun.R to read from ScoringInstructions as list
+
+# ### Identify individual test scores to compute/compile Bayesian tests of discrepancy (BTD)
+# BTDfun("TrailsA", "greater") # higher score is worse
+# BTDfun("TrailsB", "greater") # higher score is worse
+# 
+# BTDfun("AnimalFluency", "less") # lower score is worse
+# BTDfun("PhonemicFluency", "less") # lower score is worse
+# 
+# BTDfun("VisName_Correct", "less") # lower score is worse
+# BTDfun("AudName_Correct", "less") # lower score is worse
+# 
+# BTDfun("CCC_9s", "less") # lower score is worse
+# BTDfun("CCC_18s", "less") # lower score is worse
+# BTDfun("CCC_36s", "less") # lower score is worse
+# 
+# BTDfun("SDMT_writ", "less") # lower score is worse
+# BTDfun("SDMT_oral", "less") # lower score is worse
+# 
+# BTDfun("PCL_5", "greater") # higher score is worse
+# BTDfun("SHAI_14", "greater") # higher score is worse
+# BTDfun("PSS_4", "greater") # higher score is worse
+# BTDfun("FSS", "greater") # higher score is worse
+# BTDfun("EROS", "less") # lower score is worse
+# BTDfun("ECog_Self", "greater") # higher score is worse
+# BTDfun("ECog_Inform", "greater") # higher score is worse
 
 # ------------------------------------------------------------------------------
 ## @knitr WarpScore_OutputGraph

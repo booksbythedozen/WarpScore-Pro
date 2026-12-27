@@ -45,13 +45,14 @@ library(tibble)     # provides an alternative to dataframes, the 'tbl_df' class 
 source("./Scripts/BTDfun.R")
 # source("./Scripts/RawMatch_fun.R") # Coming in 2029!!
 # ------------------------------------------------------------------------------
-# Create empty dataframe container for results
-BTDdf <- data.frame("TestScore" = character(),     
-                    "df" = numeric(),
-                    "p.value" = numeric(),
-                    "L.PI" = numeric(),
-                    "H.PI" = numeric(),
-                    "Input" = character())
+# Deprecated (I think) since changing BTDfun.R to read ScoringInstructions
+# # Create empty dataframe container for results
+# BTDdf <- data.frame("TestScore" = character(),     
+#                     "df" = numeric(),
+#                     "p.value" = numeric(),
+#                     "L.PI" = numeric(),
+#                     "H.PI" = numeric(),
+#                     "Input" = character())
 # ------------------------------------------------------------------------------
 ### Identify patient data
 
@@ -128,6 +129,27 @@ row.list <- lapply(df.list, function(x) x[x$Age == PatientAge &
 dsNorms <- data.frame(do.call("rbind", row.list))
 # lapply(row.list, names) # run to troubleshoot if there is a "names do not match" error
 # print(dsNorms)
+# ------------------------------------------------------------------------------
+# ScoringInstructions
+
+# Define read_template function
+read_template <- function(file) {
+  dat <- read_csv(file, col_names = FALSE, show_col_types = FALSE)
+  dat <- dat[, c(2, 3)]
+  names(dat) <- c("Variable", "Value")
+  dat %>%
+    mutate(Variable = trimws(Variable),
+           Value = trimws(as.character(Value))) %>%
+    filter(!is.na(Variable), Variable != "")
+}
+
+ScoringInstructions <- read_template("./ScoringInstructions/ScoringInstructions.csv") %>%
+  filter(Value %in% c("greater", "less")) %>%
+  rename(TestScore = Variable, type = Value)
+
+# # Check that every requested test has norms and patient data before scoring
+# stopifnot(all(ScoringInstructions$TestScore %in% dsNorms$Score))
+# stopifnot(all(ScoringInstructions$TestScore %in% names(PatientData)))
 
 # ------------------------------------------------------------------------------
 # Diagnostics 
